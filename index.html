@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Finanzas Personales</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Control de Finanzas Personales</h1>
+
+        <section class="sumary">
+
+            <div class="balance-card">
+                <h3>Balance Total</h3>
+                <p id="balance">$0</p>
+            </div>
+
+            <div class="totals">
+                <div>
+                    <h3>Ingreso</h3>
+                    <p id="ingresos">$0</p>
+                </div>
+
+                <div>
+                    <h3>Gastos</h3>
+                    <p id="gastos">$0</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="contenido-principal">
+        <section class="formulario">
+            <h2>Agregar Movimiento</h2>
+            <form id="formulario-movimiento">
+                <div class="grupo-formulario">
+                    <label for="descripcion">Descripción</label>
+                    <input type="text" id="descripcion" placeholder="Ej: Salario, Comida, Internet" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="monto">Monto</label>
+                    <input type="number" id="monto" placeholder="0" min="1" required> 
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="tipo">Tipo</label>
+
+                    <select id="tipo" required>
+                        <option value="ingreso">Ingreso</option>
+                        <option value="gasto">Gasto</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="fecha">Fecha</label>
+
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <button type="submit">Agregar Movimiento</button>
+            </form>
+        </section>
+
+        <section class="historial">
+            <h2>Historial de Movimientos</h2>
+
+            <select id="filtro-tipo">
+                <option value="todos">Todos</option>
+                <option value="ingreso">Ingresos</option>
+                <option value="gasto">Gastos</option>
+            </select>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Descripcion</th>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista-movimientos">
+
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    </main>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
